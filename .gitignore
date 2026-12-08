@@ -2,4 +2,13 @@
 target/
 dbt_packages/
 logs/
+data/raw/
+data/processed/
+data/extracted/
 .env
+
+# Local datasets
+data/
+
+# macOS files
+.DS_Store

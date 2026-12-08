@@ -1,0 +1,13 @@
+
+version: 2
+
+sources:
+  - name: citibike_bronze
+    description: "Raw Citi Bike trip data ingested into the Bronze layer."
+
+    database: workspace
+    schema: urban_mobility
+
+    tables:
+      - name: bronze_citibike_trips
+        description: "Raw January 2025 Citi Bike trip records."
