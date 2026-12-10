@@ -1,0 +1,70 @@
+
+version: 2
+
+models:
+  - name: stg_citibike_trips
+    description: >
+      Cleaned and standardised staging model for January 2025
+      Citi Bike trip records. Converts raw timestamp and coordinate
+      fields into appropriate data types and standardises ingestion metadata.
+
+    columns:
+      - name: ride_id
+        description: Unique identifier assigned to each bike trip.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: rideable_type
+        description: Type of bicycle used for the trip.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['classic_bike', 'electric_bike']
+
+      - name: started_at
+        description: Timestamp when the bike trip started.
+        data_tests:
+          - not_null
+
+      - name: ended_at
+        description: Timestamp when the bike trip ended.
+        data_tests:
+          - not_null
+
+      - name: start_station_name
+        description: Name of the station where the trip started. May be null.
+
+      - name: start_station_id
+        description: Identifier of the station where the trip started. Stored as a string and may be null.
+
+      - name: end_station_name
+        description: Name of the station where the trip ended. May be null.
+
+      - name: end_station_id
+        description: Identifier of the station where the trip ended. Stored as a string and may be null.
+
+      - name: start_lat
+        description: Latitude coordinate of the trip starting location. May be null.
+
+      - name: start_lng
+        description: Longitude coordinate of the trip starting location. May be null.
+
+      - name: end_lat
+        description: Latitude coordinate of the trip ending location. May be null.
+
+      - name: end_lng
+        description: Longitude coordinate of the trip ending location. May be null.
+
+      - name: member_casual
+        description: Indicates whether the rider is a member or casual user.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ['member', 'casual']
+
+      - name: source_file_name
+        description: Source file path from which the record was ingested.
+
+      - name: ingested_at
+        description: Timestamp when the record was ingested into the Bronze layer.
