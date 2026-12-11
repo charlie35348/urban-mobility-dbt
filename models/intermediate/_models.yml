@@ -1,0 +1,22 @@
+
+version: 2
+
+models:
+  - name: int_citibike_trips
+    description: >
+      Intermediate Citi Bike trip model containing standardised
+      trip records and calculated ride duration in seconds.
+
+    columns:
+      - name: ride_id
+        description: Unique identifier for each bike ride.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: ride_duration_seconds
+        description: Calculated ride duration in seconds.
+        data_tests:
+          - not_null
+        
+        
