@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: mart_daily_rides
+    description: >
+      Gold-level daily ride analytics summarising total rides,
+      rider types, bike types, and average ride duration.
+
+    columns:
+      - name: ride_date
+        description: Date on which the rides started.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: total_rides
+        description: Total number of rides started on this date.
+        data_tests:
+          - not_null
+
+      - name: member_rides
+        description: Number of rides taken by members.
+        data_tests:
+          - not_null
+
+      - name: casual_rides
+        description: Number of rides taken by casual riders.
+        data_tests:
+          - not_null
+
+      - name: avg_ride_duration_minutes
+        description: Average ride duration in minutes.
+        data_tests:
+          - not_null
+
+      - name: classic_bike_rides
+        description: Number of rides using classic bikes.
+        data_tests:
+          - not_null
+
+      - name: electric_bike_rides
+        description: Number of rides using electric bikes.
+        data_tests:
+          - not_null
