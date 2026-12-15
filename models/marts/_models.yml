@@ -42,3 +42,36 @@ models:
         description: Number of rides using electric bikes.
         data_tests:
           - not_null
+  - name: mart_station_activity
+    description: >
+      Gold-level station analytics showing departure rides,
+      arrival rides, and total station activity. Station names
+      are selected using the most frequently recorded name
+      for each station ID.
+
+    columns:
+      - name: station_id
+        description: Unique identifier for each station.
+        data_tests:
+          - not_null
+          - unique
+
+      - name: station_name
+        description: Most frequently recorded name for the station ID.
+        data_tests:
+          - not_null
+
+      - name: departure_rides
+        description: Number of rides departing from the station.
+        data_tests:
+          - not_null
+
+      - name: arrival_rides
+        description: Number of rides arriving at the station.
+        data_tests:
+          - not_null
+
+      - name: total_station_activity
+        description: Sum of departure and arrival rides.
+        data_tests:
+          - not_null
