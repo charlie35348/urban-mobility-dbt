@@ -4,8 +4,12 @@ models:
   - name: mart_daily_rides
     description: >
       Gold-level daily ride analytics summarising total rides,
-      rider types, bike types, and average ride duration.
-
+      rider categories, bike types, and average ride duration.
+      Rides are grouped by the date on which they started.
+      Each row represents one ride date, making ride_date
+      the unique key of this model. Rider and bike categories
+      are aggregated separately, and average ride duration
+      is calculated in minutes.
     columns:
       - name: ride_date
         description: Date on which the rides started.
@@ -45,9 +49,15 @@ models:
   - name: mart_station_activity
     description: >
       Gold-level station analytics showing departure rides,
-      arrival rides, and total station activity. Station names
-      are selected using the most frequently recorded name
-      for each station ID.
+      arrival rides, and total station activity. Each station
+      is identified using its station ID. Records with null
+      station IDs are excluded because they cannot be assigned
+      to a specific station. Station names are selected using
+      the most frequently recorded non-null name for each
+      station ID. If multiple names have the same frequency,
+      the alphabetically first name is selected. Total station
+      activity is calculated as the sum of departure and
+      arrival rides.
 
     columns:
       - name: station_id

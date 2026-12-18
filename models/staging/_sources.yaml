@@ -3,11 +3,19 @@ version: 2
 
 sources:
   - name: citibike_bronze
-    description: "Raw Citi Bike trip data ingested into the Bronze layer."
+    description: >
+      Bronze layer containing raw Citi Bike trip records
+      ingested into Databricks. This source preserves the
+      original trip attributes and ingestion metadata before
+      downstream staging and transformation.
 
     database: workspace
     schema: urban_mobility
 
     tables:
       - name: bronze_citibike_trips
-        description: "Raw January 2025 Citi Bike trip records."
+        description: >
+          Raw Citi Bike trip records for January 2025.
+          Contains trip identifiers, bike types, start and end
+          timestamps, station information, geographic coordinates,
+          rider categories, and ingestion metadata.

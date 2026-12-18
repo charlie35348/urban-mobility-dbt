@@ -4,19 +4,62 @@ version: 2
 models:
   - name: int_citibike_trips
     description: >
-      Intermediate Citi Bike trip model containing standardised
-      trip records and calculated ride duration in seconds.
+      Intermediate Citi Bike trip model built from the staging layer.
+      Preserves standardised trip attributes and ingestion metadata,
+      while calculating ride duration in seconds.
 
     columns:
       - name: ride_id
-        description: Unique identifier for each bike ride.
+        description: Unique identifier for each bike trip.
         data_tests:
           - not_null
           - unique
 
+      - name: rideable_type
+        description: Type of bicycle used for the trip.
+
+      - name: started_at
+        description: Timestamp when the trip started.
+
+      - name: ended_at
+        description: Timestamp when the trip ended.
+
+      - name: start_station_name
+        description: Name of the station where the trip started. May be null.
+
+      - name: start_station_id
+        description: Identifier of the starting station. May be null.
+
+      - name: end_station_name
+        description: Name of the station where the trip ended. May be null.
+
+      - name: end_station_id
+        description: Identifier of the ending station. May be null.
+
+      - name: start_lat
+        description: Latitude coordinate of the trip starting location. May be null.
+
+      - name: start_lng
+        description: Longitude coordinate of the trip starting location. May be null.
+
+      - name: end_lat
+        description: Latitude coordinate of the trip ending location. May be null.
+
+      - name: end_lng
+        description: Longitude coordinate of the trip ending location. May be null.
+
+      - name: member_casual
+        description: Indicates whether the rider is a member or casual user.
+
+      - name: source_file_name
+        description: Name of the source file from which the trip record was ingested.
+
+      - name: ingested_at
+        description: Timestamp when the record was ingested into the Bronze layer.
+
       - name: ride_duration_seconds
-        description: Calculated ride duration in seconds.
+        description: >
+          Calculated trip duration in seconds, derived from the difference
+          between ended_at and started_at.
         data_tests:
           - not_null
-        
-        
