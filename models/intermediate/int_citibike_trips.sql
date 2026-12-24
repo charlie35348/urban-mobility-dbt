@@ -1,8 +1,26 @@
+{{
+    config(
+        materialized='incremental',
+        unique_key='ride_id',
+        incremental_strategy='merge'
+    )
+}}
+
+
 
 WITH staging AS (
 
     SELECT *
     FROM {{ ref('stg_citibike_trips') }}
+
+),
+
+deduplicated AS (
+
+    SELECT *
+    FROM staging
+
+    QUALIFY ROW_NUMBER() OVER (PARTITION BY ride_id ORDER BY ingested_at DESC, source_file_name DESC) = 1
 
 ),
 
@@ -35,7 +53,13 @@ transformed AS (
             ended_at
         ) AS ride_duration_seconds
 
-    FROM staging
+    FROM deduplicated
+
+    {% if is_incremental() %}
+    WHERE ingested_at>=(
+        SELECT MAX(ingested_at) - INTERVAL 1 DAY FROM {{this}}
+    )
+    {% endif %}
 
 )
 
