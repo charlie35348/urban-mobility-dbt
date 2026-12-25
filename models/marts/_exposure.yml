@@ -1,0 +1,18 @@
+version: 2
+exposures:
+  - name: urban_mobility_analytics_dashboard
+    label: Urban Mobility Analytics Dashboard
+    type: dashboard
+    maturity: high
+    description: >
+      Power BI dashboard providing insights into Citi Bike usage,
+      daily ride trends, station activity, and station information.
+
+    depends_on:
+      - ref('mart_daily_rides')
+      - ref('mart_station_activity')
+      - ref('dim_citibike_stations')
+
+    owner:
+      name: Urban Mobility Analytics Team
+      email: prayatnanewar76@gmail.com

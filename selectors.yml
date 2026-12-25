@@ -1,0 +1,27 @@
+
+selectors:
+  - name: staging_and_intermediate
+    description: Run staging and intermediate models.
+    definition:
+      union:
+        - method: path
+          value: models/staging
+        - method: path
+          value: models/intermediate
+
+  - name: all_marts
+    description: Run all analytical mart models.
+    definition:
+      method: path
+      value: models/marts
+
+  - name: core_pipeline
+    description: Run the complete transformation pipeline.
+    definition:
+      union:
+        - method: path
+          value: models/staging
+        - method: path
+          value: models/intermediate
+        - method: path
+          value: models/marts
