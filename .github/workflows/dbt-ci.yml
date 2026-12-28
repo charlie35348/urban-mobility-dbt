@@ -41,3 +41,8 @@ jobs:
         env:
           DBT_PROFILES_DIR: "${{ runner.temp }}/dbt_profiles"
         run: dbt parse --target ci --no-partial-parse
+
+      - name: Validate core pipeline model selection
+        env:
+          DBT_PROFILES_DIR: "${{ runner.temp }}/dbt_profiles"
+        run: dbt ls --target ci --selector core_pipeline --resource-type model --output name
