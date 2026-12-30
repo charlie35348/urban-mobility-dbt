@@ -336,3 +336,6 @@ The project demonstrates modular dbt modelling, incremental transformations, ded
 ---
 
 **Built as a practical analytics engineering portfolio project using dbt Core and Databricks.**
+
+---
+## Author: CHARLIE
