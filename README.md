@@ -52,6 +52,13 @@ flowchart TD
     G --> I
 ```
 
+### dbt Lineage Graph
+
+The dbt Docs lineage graph shows the actual dependencies across the transformation pipeline.
+
+![dbt lineage graph](docs/images/dbt_lineage.png)
+
+
 ### Data Layers
 
 **Bronze — Raw Data**
@@ -127,6 +134,14 @@ Validation includes:
 
 The project includes model and source descriptions, column-level documentation, reusable model selectors and a dbt exposure documenting the intended downstream analytics dashboard dependency.
 
+
+### Model Documentation
+
+Documented model details for the incremental intermediate model, including its configuration and metadata.
+
+![Intermediate model details](docs/images/dbt_model_details.png)
+
+
 ### 6. Continuous Integration
 
 GitHub Actions automatically validates the dbt project when changes are pushed to or submitted through a pull request against the `main` branch.
@@ -156,6 +171,14 @@ The project was validated against **2,124,475 Citi Bike trip records** from Janu
 | Unique stations | 2,277 |
 | Intermediate unique ride IDs | 2,124,475 |
 | Intermediate duplicate ride IDs | 0 |
+
+
+### Successful Pipeline Execution
+
+Successful dbt build demonstrating model execution and data quality validation, with all 25 tests passing.
+
+![Successful dbt build](docs/images/dbt_build_success.png)
+
 
 ### Build and Test Results
 
